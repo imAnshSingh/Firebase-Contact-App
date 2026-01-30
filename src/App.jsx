@@ -4,13 +4,19 @@ import { BsFillPlusCircleFill } from "react-icons/bs";
 import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "./config/firebase";
-import { HiOutlineUserCircle } from "react-icons/hi";
-import { RiEditCircleLine } from "react-icons/ri";
-import { IoMdTrash } from "react-icons/io";
 import ContactCard from "./components/ContactCard";
+import AddAndUpdate from "./components/addAndUpdate";
 
 const App = () => {
   const [contacts, setContacts] = useState([]);
+  const [isOpen, setOpen] = useState(false);
+
+  const onOpen = () =>{
+    setOpen(true);
+  }
+  const onClose = () =>{
+    setOpen(false);
+  }
 
   useEffect(() => {
     const getContact = async () => {
@@ -32,7 +38,8 @@ const App = () => {
   }, []);
 
   return (
-    <div className="max-w-[370px] mx-auto px-4 ">
+    <>
+    <div className="max-w-[360px] mx-auto px-4 ">
       <Navbar />
       <div className="flex gap-2">
         <div className="flex relative items-center flex-grow">
@@ -44,7 +51,7 @@ const App = () => {
           />
         </div>
 
-        <BsFillPlusCircleFill
+        <BsFillPlusCircleFill onClick={onOpen}
           className="text-white text-5xl cursor-pointer 
         "/>
       </div>
@@ -56,6 +63,8 @@ const App = () => {
         }
       </div>
     </div>
+    <AddAndUpdate onClose={onClose} isOpen={isOpen}/>
+  </>
   );
 };
 
